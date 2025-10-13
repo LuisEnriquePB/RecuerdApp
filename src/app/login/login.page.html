@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Iniciar Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Bienvenido a Pendi</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-input [(ngModel)]="email" placeholder="Correo electrónico"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input [(ngModel)]="password" type="password" placeholder="Contraseña"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" color="success" (click)="login()">Entrar</ion-button>
+      <ion-button fill="clear" expand="block" (click)="goToRegister()">Crear cuenta nueva</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

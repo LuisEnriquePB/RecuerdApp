@@ -1,0 +1,7 @@
+{
+  "name": "pendi",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
