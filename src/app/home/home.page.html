@@ -1,27 +1,83 @@
+<!-- Encabezado con el título de la app -->
 <ion-header>
-  <ion-toolbar color="primary">
-    <ion-title>Iniciar Sesión</ion-title>
+  <ion-toolbar class="shadow-none">
+    <ion-title class="app-title">RecuerdApp</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>Bienvenido a Pendi</ion-card-title>
-    </ion-card-header>
+<!-- Contenido principal de la página -->
+<ion-content [fullscreen]="true" class="ion-padding home-bg">
 
-    <ion-card-content>
-      <ion-item>
-        <ion-input [(ngModel)]="email" placeholder="Correo electrónico"></ion-input>
-      </ion-item>
+  <!-- Barra de búsqueda conectada al signal 'query' -->
+  <ion-searchbar
+    placeholder="Buscar recordatorios..."
+    [debounce]="250"
+    (ionInput)="query.set($event.detail.value || '')"
+    class="search">
+  </ion-searchbar>
 
-      <ion-item>
-        <ion-input [(ngModel)]="password" type="password" placeholder="Contraseña"></ion-input>
-      </ion-item>
+  <!-- Filtros de estado y categoría -->
+  <div class="filters">
+    <ion-select interface="popover" [value]="status()" (ionChange)="status.set($event.detail.value)" class="pill">
+      <ion-select-option value="pending">Estado: Pendientes</ion-select-option>
+      <ion-select-option value="done">Estado: Hechos</ion-select-option>
+      <ion-select-option value="all">Estado: Todos</ion-select-option>
+    </ion-select>
 
-      <ion-button expand="block" color="success" (click)="login()">Entrar</ion-button>
-      <ion-button fill="clear" expand="block" (click)="goToRegister()">Crear cuenta nueva</ion-button>
-    </ion-card-content>
-  </ion-card>
+    <ion-select interface="popover" [value]="category()" (ionChange)="category.set($event.detail.value)" class="pill">
+      <ion-select-option value="all">Prioridad: Todas</ion-select-option>
+      <ion-select-option value="high">Prioridad: Alta</ion-select-option>
+      <ion-select-option value="low">Prioridad: Baja</ion-select-option>
+    </ion-select>
+  </div>
+
+  <!-- ✅ LISTA ACTUALIZADA Y COMPLETA -->
+  <ion-list lines="none" class="task-list" *ngIf="filteredReminders().length > 0; else noResults">
+
+    <ion-item
+      class="task-item"
+      button
+      detail="false"
+      *ngFor="let r of filteredReminders()"
+      (click)="openDetail(r)">
+
+      <!-- ✅ HITBOX del checkbox -->
+      <div class="check-hit" slot="start" (click)="$event.stopPropagation()">
+        <ion-checkbox
+          [checked]="r.done"
+          [disabled]="busy()[r.id!]"
+          (ionChange)="toggleDone(r, $event)">
+        </ion-checkbox>
+      </div>
+
+      <!-- ✅ Contenido -->
+      <div class="item-content">
+        <h3 class="title">
+          {{ r.title }}
+          <span class="chip" [class.high]="r.priority === 'high'">
+            {{ r.priority === 'high' ? 'Alta' : 'Baja' }}
+          </span>
+        </h3>
+        <p class="subtitle">{{ r.description || 'Sin descripción' }}</p>
+      </div>
+    </ion-item>
+  </ion-list>
+
+  <!-- Plantilla vacío -->
+  <ng-template #noResults>
+    <div class="empty-state">
+      <ion-icon name="file-tray-outline"></ion-icon>
+      <h3>No hay recordatorios</h3>
+      <p>No se encontraron recordatorios que coincidan con tu búsqueda. ¡Crea uno nuevo!</p>
+    </div>
+  </ng-template>
+
+  <!-- FAB -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button class="fab" (click)="goNewReminder()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>
 
+<app-tabs-footer></app-tabs-footer>

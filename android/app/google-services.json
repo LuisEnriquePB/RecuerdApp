@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "835995606991",
+    "project_id": "recuerdapp-de9c0",
+    "storage_bucket": "recuerdapp-de9c0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:835995606991:android:4438b27ef400bab2403cba",
+        "android_client_info": {
+          "package_name": "io.ionic.starter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBJCn3GUdtAkvk959EUi3apfGBnOAlwcIc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

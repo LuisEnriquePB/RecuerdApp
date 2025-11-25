@@ -1,0 +1,39 @@
+<!-- Header (sin color="light" ni translucent) -->
+<ion-header>
+  <ion-toolbar class="shadow-none">
+    <ion-title class="app-title">RecuerdApp</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<!-- Content -->
+<ion-content [fullscreen]="true" class="ion-padding login-bg">
+  <div class="login-card">
+    <!-- LOGO -->
+    <div class="logo-container">
+      <img src="assets/logo.png" alt="App Logo" class="logo" />
+    </div>
+
+    <h1 class="heading">Recuperar contraseña</h1>
+
+    <div class="field">
+      <ion-input
+        type="email"
+        autocomplete="email"
+        inputmode="email"
+        label="Correo electrónico"
+        label-placement="floating"
+        fill="solid"
+        placeholder="Correo electrónico"
+        [(ngModel)]="email">
+      </ion-input>
+    </div>
+
+    <ion-button expand="block" class="btn-primary" (click)="sendReset()">
+      Enviar enlace
+    </ion-button>
+
+    <div class="bottom-link" style="margin-top: 16px;">
+      <button class="link" (click)="goToLogin()">Volver a iniciar sesión</button>
+    </div>
+  </div>
+</ion-content>

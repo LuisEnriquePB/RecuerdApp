@@ -1,0 +1,44 @@
+.tabs-footer {
+  --background: #ffffff;
+  border-top: 1px solid #f0f2f4;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.tabs-toolbar {
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+  color: #617589; /* inactivo */
+
+  ion-icon {
+    font-size: 26px;
+    color: currentColor;
+  }
+
+  &.active {
+    color: #111418; /* activo */
+  }
+}
+
+/* Safe area iOS */
+@supports (padding: max(0px)) {
+  .tabs-footer .tabs-toolbar {
+    --padding-bottom: env(safe-area-inset-bottom);
+  }
+}

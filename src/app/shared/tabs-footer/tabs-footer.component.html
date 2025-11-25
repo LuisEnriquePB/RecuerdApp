@@ -1,0 +1,29 @@
+<ion-footer class="tabs-footer">
+  <ion-toolbar class="tabs-toolbar">
+    <div class="tabs">
+      <button
+        class="tab"
+        [class.active]="isActive('/home')"
+        aria-label="Lista"
+        (click)="nav('/home')">
+        <ion-icon name="list-outline"></ion-icon>
+      </button>
+
+      <button
+        class="tab"
+        [class.active]="isActive('/calendar')"
+        aria-label="Calendario"
+        (click)="nav('/calendar')">
+        <ion-icon name="calendar-outline"></ion-icon>
+      </button>
+
+      <button
+        class="tab"
+        [class.active]="isActive('/settings')"
+        aria-label="Ajustes"
+        (click)="nav('/settings')">
+        <ion-icon name="settings-outline"></ion-icon>
+      </button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

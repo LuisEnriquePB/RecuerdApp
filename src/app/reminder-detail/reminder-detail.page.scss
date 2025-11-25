@@ -1,0 +1,188 @@
+:host { --pad: 16px; }
+
+/* ===== Tarjeta de detalles ===== */
+.details-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 12px 0;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+/* Títulos y texto */
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  padding: 20px var(--pad) 6px;
+  color: var(--ion-text-color);
+}
+.desc {
+  padding: 0 var(--pad) 12px;
+  color: var(--ion-text-color);
+  opacity: .88;
+  line-height: 1.35;
+}
+
+/* ===== Info en 3 columnas (Inicia / Termina / Prioridad) ===== */
+.info-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 8px var(--pad) 12px;
+}
+.info-item {
+  background: var(--color-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 10px;
+}
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-muted);
+  margin: 0 0 4px 0;
+}
+.value {
+  color: var(--ion-text-color);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Chip de prioridad */
+.chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--chip-low-border);
+  background: var(--chip-low-bg);
+  color: var(--chip-low-text);
+}
+.chip.high {
+  border-color: var(--chip-high-border);
+  background: var(--chip-high-bg);
+  color: var(--chip-high-text);
+}
+
+/* ===== Acciones ===== */
+.actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
+}
+.btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: var(--ion-text-color);
+}
+.btn.edit {
+  background: var(--color-elevated);
+  border: 1px solid var(--color-border);
+}
+.btn.delete {
+  background: transparent;
+  color: var(--color-muted);
+}
+.btn.primary {
+  width: 100%;
+  background: var(--ion-color-primary);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(19,128,236,.25);
+}
+
+/* ===== Zona de edición (dentro del modal) ===== */
+.edit-label {
+  font-weight: 700;
+  color: var(--ion-text-color);
+  margin: 8px 0 6px;
+  opacity: .9;
+}
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Inputs / Textareas uniformes (evita cuadros blancos en dark) */
+ion-input,
+ion-textarea {
+  --background: var(--color-elevated);
+  --color: var(--ion-text-color);
+  --placeholder-color: var(--color-muted);
+
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+
+  --border-radius: 12px;
+  --box-shadow: none;
+  --border-color: var(--color-border);
+  --highlight-color-focused: var(--ion-color-primary);
+  --highlight-color: var(--ion-color-primary);
+
+  border: 1px solid var(--color-border);
+}
+
+/* Date/Time inline + botón de selector */
+ion-datetime {
+  --background: var(--color-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+ion-datetime-button::part(native) {
+  background: var(--color-elevated);
+  color: var(--ion-text-color);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+/* Radio group (ion-item por defecto trae fondo blanco) */
+ion-radio-group {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+ion-radio-group ion-item {
+  --background: var(--color-surface);
+  --color: var(--ion-text-color);
+  --border-color: var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+ion-radio-group ion-item:last-child {
+  border-bottom: 0;
+}
+/* Color del radio en ambos temas */
+ion-radio {
+  --color: var(--ion-color-primary);
+  --color-checked: var(--ion-color-primary);
+}
+
+/* ===== Utiles generales (por si reusas) ===== */
+.section {
+  font-weight: 700;
+  padding: 14px var(--pad) 4px;
+  color: var(--ion-text-color);
+  opacity: .9;
+}
+.row {
+  display:flex;
+  gap:12px;
+  padding: 12px var(--pad);
+  justify-content:space-between;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.cta { padding: 8px var(--pad) 16px; }
+
+/* ===== Modal: refuerzo (ya lo pusimos global, pero por si acaso) ===== */
+:host ::ng-deep ion-modal::part(content) {
+  background: var(--ion-background-color);
+}

@@ -1,0 +1,74 @@
+/* Usa solo variables definidas en global.scss (light/dark). 
+   Nada de colores hardcodeados para que el tema cambie solo. */
+
+.settings-bg {
+  --background: var(--ion-background-color);
+}
+
+.title-center {
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.section-title {
+  color: var(--ion-text-color);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin: 16px 0 6px;
+}
+
+/* Fila de ajustes */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--color-surface);
+  min-height: 72px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+/* Columna de textos */
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  color: var(--ion-text-color);
+  font-weight: 600;
+}
+
+.subtitle {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.value {
+  color: var(--ion-text-color);
+  font-size: 15px;
+}
+
+.mt-3 { margin-top: 12px; }
+
+/* Opcional: inputs y toggles con el mismo fondo elevado */
+ion-toggle,
+ion-datetime,
+ion-select,
+ion-input,
+ion-textarea {
+  --background: var(--color-elevated);
+  --color: var(--ion-text-color);
+}
+
+/* (Opcional) efecto hover en desktop */
+@media (hover:hover) {
+  .row:hover {
+    background: var(--color-elevated);
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "recuerdapp-functions",
+  "engines": {
+    "node": "18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "deploy": "firebase deploy --only functions:onReminderCreate",
+    "serve": "firebase emulators:start --only functions",
+    "logs": "firebase functions:log"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^4.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "firebase-functions-test": "^3.1.0"
+  },
+  "private": true
+}

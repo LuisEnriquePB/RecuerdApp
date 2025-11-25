@@ -1,0 +1,120 @@
+/* --- TARJETA PRINCIPAL --- */
+.new-task-card {
+  max-width: 480px;
+  width: 100%;
+  margin: 8px auto 16px;
+  background: var(--color-surface);
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Campos */
+.field { margin: 10px 0 16px; }
+
+/* =========================
+   INPUTS / TEXTAREAS (HOST)
+   ========================= */
+ion-input,
+ion-textarea {
+  /* Vars del host (sirven para focus, colores, etc.) */
+  --background: var(--color-elevated);
+  --color: var(--ion-text-color);
+  --placeholder-color: var(--color-muted);
+  --highlight-color-focused: var(--ion-color-primary);
+  --highlight-color: var(--ion-color-primary);
+
+  --border-color: var(--color-border);
+  --box-shadow: none;
+
+  /* Por si el host renderiza fondo */
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+/* ======================================
+   INPUTS / TEXTAREAS (SHADOW PARTS CLAVE)
+   ====================================== */
+ion-input::part(container),
+ion-textarea::part(container) {
+  background: var(--color-elevated);  /* ← elimina el blanco en dark */
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+ion-input::part(native),
+ion-textarea::part(native) {
+  color: var(--ion-text-color);
+  padding: 12px 14px;
+  background: transparent;
+  caret-color: var(--ion-text-color);
+}
+
+/* Placeholders */
+ion-input::part(native)::placeholder,
+ion-textarea::part(native)::placeholder {
+  color: var(--color-muted);
+}
+
+/* Quitar “blanco” de UA en algunos WebViews */
+ion-input::part(native),
+ion-textarea::part(native) {
+  -webkit-text-fill-color: var(--ion-text-color);
+  background-clip: padding-box;
+}
+
+/* Datetime */
+.dt-label {
+  display: block;
+  color: var(--color-muted);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+ion-datetime {
+  --background: var(--color-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+/* Subtítulos */
+.subtitle {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ion-text-color);
+  margin: 4px 0 8px;
+}
+
+/* Prioridad */
+.priority-row { display: flex; gap: 12px; margin-bottom: 16px; }
+
+.prio-chip {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--ion-text-color);
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.prio-chip.selected {
+  border: 3px solid var(--ion-color-primary);
+  padding: 8px 14px;
+}
+
+/* Botón principal */
+.btn-primary {
+  --background: var(--ion-color-primary);
+  --background-focused: color-mix(in oklab, var(--ion-color-primary) 92%, black);
+  --background-activated: color-mix(in oklab, var(--ion-color-primary) 88%, black);
+  --border-radius: 12px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(19, 128, 236, 0.25);
+}
+
+.bottom-space { height: 12px; }

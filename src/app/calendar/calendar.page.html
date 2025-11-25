@@ -1,0 +1,81 @@
+<!-- Header -->
+<ion-header>
+  <ion-toolbar>
+    <ion-title class="center-title">Calendar</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goNew()" aria-label="Nuevo recordatorio">
+        <ion-icon name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<!-- Content -->
+<ion-content [fullscreen]="true" class="ion-padding calendar-bg">
+  <!-- Month header -->
+  <div class="month-bar">
+    <button class="nav-btn" (click)="prevMonth()" aria-label="Mes anterior">
+      <ion-icon name="chevron-back-outline"></ion-icon>
+    </button>
+
+    <h2 class="month-label">{{ monthLabel() | titlecase }}</h2>
+
+    <button class="nav-btn" (click)="nextMonth()" aria-label="Mes siguiente">
+      <ion-icon name="chevron-forward-outline"></ion-icon>
+    </button>
+  </div>
+
+  <!-- Week days -->
+  <div class="week-grid">
+    <div>D</div><div>L</div><div>M</div><div>M</div><div>J</div><div>V</div><div>S</div>
+  </div>
+
+  <!-- Month grid -->
+  <div class="days-grid">
+    <button
+      *ngFor="let d of monthDays(); let idx = index"
+      class="day-btn"
+      [class.today]="d.isToday"
+      [class.selected]="d.selected"
+      [style.grid-column-start]="d.colStart || null"
+      (click)="selectDay(d)">
+      <div class="num">{{ d.day }}</div>
+
+      <div class="dots" *ngIf="d.dots">
+        <ng-container *ngIf="d.dots.start || d.dots.end">
+          <span class="dot start" *ngIf="d.dots.start"></span>
+          <span class="dot end" *ngIf="d.dots.end"></span>
+        </ng-container>
+        <span class="dot single" *ngIf="d.dots.singleEnd"></span>
+      </div>
+    </button>
+  </div>
+
+  <!-- Day title -->
+  <h3 class="day-title">
+    {{ selectedDate() | date:'MMMM d, y' | titlecase }}
+  </h3>
+
+  <!-- Task list for the selected day -->
+  <div *ngFor="let r of dayTasks()" class="task-row">
+    <ion-checkbox
+      [checked]="isSelected(r)"
+      (ionChange)="toggleTaskSelection(r, $event.detail.checked)"
+      class="task-check">
+    </ion-checkbox>
+
+    <div class="task-info">
+      <p class="title">
+        {{ r.title }}
+        <span class="chip" [class.high]="r.priority === 'high'">
+          {{ r.priority === 'high' ? 'Alta' : 'Baja' }}
+        </span>
+      </p>
+      <p class="time">
+        {{ r.startDate | date:'MMM d' }} – {{ r.endDate | date:'MMM d' }}
+      </p>
+    </div>
+  </div>
+</ion-content>
+
+<app-tabs-footer></app-tabs-footer>

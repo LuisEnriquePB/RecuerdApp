@@ -1,0 +1,120 @@
+/* --- FONDO DE LA PÁGINA --- */
+.login-bg {
+  --background: var(--ion-background-color);
+}
+
+/* --- TÍTULO DE LA APP --- */
+.app-title {
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ion-text-color);
+}
+
+/* --- CARD --- */
+.login-card {
+  max-width: 420px;
+  width: 100%;
+  margin: 24px auto 8px auto;
+  padding: 20px 16px 16px;
+  border-radius: 18px;
+
+  /* Fondo y borde dinámicos según tema */
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+
+  /* Sombras */
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+}
+[data-theme="dark"] .login-card {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* --- ENCABEZADO --- */
+.heading {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ion-text-color);
+  margin: 8px 0 12px;
+}
+
+/* --- CAMPOS --- */
+.field {
+  margin: 8px 0 12px;
+
+  ion-input {
+    --background: var(--color-elevated);
+    --color: var(--ion-text-color);
+    --placeholder-color: var(--color-muted);
+
+    --padding-start: 14px;
+    --padding-end: 14px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+
+    --border-radius: 12px;
+    --box-shadow: none;
+    --border-color: var(--color-border);
+    --highlight-color-focused: var(--ion-color-primary);
+    --highlight-color: var(--ion-color-primary);
+
+    border: 1px solid var(--color-border);
+  }
+}
+
+/* --- ENLACES AUXILIARES --- */
+.link-row { text-align: center; margin-bottom: 8px; }
+
+.link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--color-muted);
+  text-decoration: underline;
+  font-size: 14px;
+  cursor: pointer;
+}
+[data-theme="dark"] .link {
+  color: #9ec3ff; /* azul claro en dark */
+}
+
+/* --- BOTÓN PRINCIPAL --- */
+.btn-primary {
+  --background: var(--ion-color-primary);
+  --background-activated: color-mix(in oklab, var(--ion-color-primary) 88%, black);
+  --background-focused: color-mix(in oklab, var(--ion-color-primary) 92%, black);
+  --border-radius: 12px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(19, 128, 236, 0.25);
+}
+
+/* --- TEXTO INFERIOR --- */
+.bottom-link {
+  text-align: center;
+  margin-top: 12px;
+  color: var(--color-muted);
+  font-size: 14px;
+
+  .link {
+    margin-left: 6px;
+    font-weight: 600;
+  }
+}
+
+/* --- LOGO --- */
+.logo-container { display: flex; justify-content: center; margin-bottom: 12px; }
+.logo { width: 100px; height: auto; }
+
+/* --- SAFE AREA iOS --- */
+@supports (padding: max(0px)) {
+  .login-card {
+    margin-top: max(24px, env(safe-area-inset-top));
+    margin-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}

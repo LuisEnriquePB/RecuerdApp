@@ -1,16 +1,70 @@
-<ion-header>
-  <ion-toolbar color="primary">
-    <ion-title>Registro</ion-title>
+<ion-header translucent="true">
+  <ion-toolbar color="light" class="shadow-none">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="app-title">Registro RecuerdAPP</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-item>
-    <ion-input [(ngModel)]="email" placeholder="Correo electrónico"></ion-input>
-  </ion-item>
-  <ion-item>
-    <ion-input [(ngModel)]="password" type="password" placeholder="Contraseña"></ion-input>
-  </ion-item>
-  <ion-button expand="full" color="success" (click)="register()">Crear cuenta</ion-button>
-  <ion-button fill="clear" (click)="goToLogin()">Ya tengo cuenta</ion-button>
+<ion-content [fullscreen]="true" class="ion-padding register-bg">
+  <div class="register-card">
+    <!-- Marca (logo + título) -->
+    <div class="brand">
+      <ion-img class="logo-img" src="assets/logo.png" alt="RecuerdApp"></ion-img>
+      <h1 class="heading">Crea tu cuenta</h1>
+    </div>
+
+    <div class="field">
+      <ion-input
+        label="Nombre"
+        label-placement="floating"
+        fill="solid"
+        placeholder="Nombre"
+        [(ngModel)]="name">
+      </ion-input>
+    </div>
+
+    <div class="field">
+      <ion-input
+        type="email"
+        label="Correo"
+        label-placement="floating"
+        fill="solid"
+        placeholder="Correo"
+        [(ngModel)]="email">
+      </ion-input>
+    </div>
+
+    <div class="field">
+      <ion-input
+        type="password"
+        label="Contraseña"
+        label-placement="floating"
+        fill="solid"
+        placeholder="Contraseña"
+        [(ngModel)]="password">
+      </ion-input>
+    </div>
+
+    <div class="field">
+      <ion-input
+        type="password"
+        label="Confirmar contraseña"
+        label-placement="floating"
+        fill="solid"
+        placeholder="Confirmar contraseña"
+        [(ngModel)]="confirm">
+      </ion-input>
+    </div>
+
+    <ion-button expand="block" class="btn-primary" (click)="register()">
+      Registrarse
+    </ion-button>
+
+    <div class="bottom-link">
+      <span>¿Ya tienes cuenta?</span>
+      <button class="link" (click)="goToLogin()">Iniciar sesión</button>
+    </div>
+  </div>
 </ion-content>

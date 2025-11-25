@@ -1,0 +1,144 @@
+<!-- Encabezado con botón para volver -->
+<ion-header>
+  <ion-toolbar class="shadow-none">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle del Recordatorio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<!-- El contenido solo se muestra si el 'reminder' tiene datos -->
+<ion-content [fullscreen]="true" class="ion-padding details-bg" *ngIf="reminder() as r">
+
+  <!-- Tarjeta con los detalles principales -->
+  <div class="details-card">
+    <h1 class="title">{{ r.title }}</h1>
+    <p class="desc">{{ r.description || 'Sin descripción' }}</p>
+
+    <!-- Fila de información clave -->
+    <div class="info-row">
+      <div class="info-item">
+        <p class="label">Inicia</p>
+        <p class="value">{{ r.startDate | date:'mediumDate' }}</p>
+      </div>
+      <div class="info-item">
+        <p class="label">Termina</p>
+        <p class="value">{{ r.endDate | date:'mediumDate' }}</p>
+      </div>
+      <div class="info-item">
+        <p class="label">Prioridad</p>
+        <p class="value chip" [class.high]="r.priority === 'high'">
+          {{ r.priority | titlecase }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botones de acción principales -->
+  <div class="actions">
+    <button class="btn edit" (click)="enterEditMode()">
+      <ion-icon name="pencil-outline" slot="start"></ion-icon>
+      Editar
+    </button>
+    <button class="btn delete" (click)="confirmDelete()">
+      <ion-icon name="trash-outline" slot="start"></ion-icon>
+      Eliminar
+    </button>
+  </div>
+
+  <!-- ========================= MODAL DE EDICIÓN ========================= -->
+  <ion-modal [isOpen]="isEditMode" (didDismiss)="isEditMode = false" [backdropDismiss]="false">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar class="shadow-none">
+          <ion-title>Editar Recordatorio</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="isEditMode = false">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <!-- Formulario de edición -->
+        <ion-input
+          label="Título"
+          labelPlacement="floating"
+          fill="solid"
+          [(ngModel)]="eTitle"
+          class="ion-margin-bottom">
+        </ion-input>
+
+        <ion-textarea
+          label="Descripción"
+          labelPlacement="floating"
+          fill="solid"
+          autoGrow="true"
+          [(ngModel)]="eDescription"
+          class="ion-margin-bottom">
+        </ion-textarea>
+
+        <!-- Fecha de Inicio -->
+        <p class="edit-label">Fecha de Inicio</p>
+        <div class="row-between ion-margin-bottom">
+          <ion-datetime-button datetime="edit-start-picker"></ion-datetime-button>
+          <span>{{ eStartDate ? (eStartDate | date:'mediumDate') : '—' }}</span>
+        </div>
+
+        <!-- Fecha de Fin -->
+        <p class="edit-label">Fecha de Fin</p>
+        <div class="row-between ion-margin-bottom">
+          <ion-datetime-button datetime="edit-end-picker"></ion-datetime-button>
+          <span>{{ eEndDate ? (eEndDate | date:'mediumDate') : '—' }}</span>
+        </div>
+
+        <!-- Prioridad -->
+        <ion-radio-group [(ngModel)]="ePriority" class="ion-margin-top">
+          <ion-item>
+            <ion-radio value="low" labelPlacement="end">Prioridad Baja</ion-radio>
+          </ion-item>
+          <ion-item>
+            <ion-radio value="high" labelPlacement="end">Prioridad Alta</ion-radio>
+          </ion-item>
+        </ion-radio-group>
+
+        <!-- Guardar -->
+        <ion-button expand="block" (click)="saveChanges()" [disabled]="isBusy" class="ion-margin-top">
+          {{ isBusy ? 'Guardando...' : 'Guardar Cambios' }}
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+
+<!-- ======= PICKERS GLOBALES (FUERA DEL MODAL DE EDICIÓN) ======= -->
+<!-- Picker de fecha de INICIO: sin restricciones -->
+<ion-modal [keepContentsMounted]="true">
+  <ng-template>
+    <ion-datetime
+      id="edit-start-picker"
+      presentation="date"
+      [showDefaultButtons]="true"
+      done-text="Aceptar"
+      cancel-text="Cancelar"
+      [(ngModel)]="eStartDate">
+    </ion-datetime>
+  </ng-template>
+</ion-modal>
+
+<!-- Picker de fecha de FIN: restricción mínima a la fecha de inicio -->
+<ion-modal [keepContentsMounted]="true">
+  <ng-template>
+    <ion-datetime
+      id="edit-end-picker"
+      presentation="date"
+      [showDefaultButtons]="true"
+      done-text="Aceptar"
+      cancel-text="Cancelar"
+      [(ngModel)]="eEndDate"
+      [min]="eStartDate || undefined">
+    </ion-datetime>
+  </ng-template>
+</ion-modal>
+
+<app-tabs-footer></app-tabs-footer>

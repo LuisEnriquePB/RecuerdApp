@@ -1,0 +1,91 @@
+<!-- Encabezado -->
+<ion-header>
+  <ion-toolbar class="shadow-none">
+    <ion-title>Nuevo Recordatorio</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/home" routerDirection="back">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<!-- Contenido -->
+<ion-content [fullscreen]="true" class="ion-padding new-task-bg">
+  <div class="new-task-card">
+
+    <!-- Título -->
+    <div class="field">
+      <ion-input
+        label="Título del recordatorio"
+        label-placement="floating"
+        fill="solid"
+        placeholder="Ej: Comprar boletos de avión"
+        [(ngModel)]="title">
+      </ion-input>
+    </div>
+
+    <!-- Descripción -->
+    <div class="field">
+      <ion-textarea
+        label="Descripción (opcional)"
+        label-placement="floating"
+        fill="solid"
+        placeholder=" "
+        auto-grow="true"
+        rows="4"
+        [(ngModel)]="description">
+      </ion-textarea>
+    </div>
+
+    <!-- Fechas (inline, sin modales) -->
+    <div class="field">
+      <label class="dt-label">Fecha de Inicio</label>
+      <ion-datetime
+        presentation="date"
+        [showDefaultButtons]="false"
+        [(ngModel)]="startDate">
+      </ion-datetime>
+    </div>
+
+    <div class="field">
+      <label class="dt-label">Fecha de Fin</label>
+      <ion-datetime
+        presentation="date"
+        [min]="startDate || undefined"
+        [showDefaultButtons]="false"
+        [(ngModel)]="endDate">
+      </ion-datetime>
+    </div>
+
+    <!-- Prioridad -->
+    <h3 class="subtitle">Prioridad</h3>
+    <div class="priority-row">
+      <button type="button"
+              class="prio-chip"
+              [class.selected]="priority==='low'"
+              (click)="setPriority('low')">
+        <ion-icon name="arrow-down-outline" slot="start"></ion-icon>
+        Baja
+      </button>
+
+      <button type="button"
+              class="prio-chip"
+              [class.selected]="priority==='high'"
+              (click)="setPriority('high')">
+        <ion-icon name="arrow-up-outline" slot="start"></ion-icon>
+        Alta
+      </button>
+    </div>
+
+    <!-- Guardar -->
+    <ion-button expand="block" class="btn-primary" (click)="onSaveClick()">
+      <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+      Guardar Recordatorio
+    </ion-button>
+  </div>
+
+  <div class="bottom-space"></div>
+</ion-content>
+
+<app-tabs-footer></app-tabs-footer>

@@ -1,26 +1,52 @@
-<ion-header>
-  <ion-toolbar color="primary">
-    <ion-title>Iniciar Sesión</ion-title>
+<ion-header translucent="true">
+  <ion-toolbar color="light" class="shadow-none">
+    <ion-title class="app-title">RecuerdApp</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>Bienvenido a Pendi</ion-card-title>
-    </ion-card-header>
+<ion-content [fullscreen]="true" class="ion-padding login-bg">
+  <div class="login-card">
 
-    <ion-card-content>
-      <ion-item>
-        <ion-input [(ngModel)]="email" placeholder="Correo electrónico"></ion-input>
-      </ion-item>
+    <!-- LOGO -->
+    <div class="logo-container">
+      <img src="assets/logo.png" alt="App Logo" class="logo" />
+    </div>
 
-      <ion-item>
-        <ion-input [(ngModel)]="password" type="password" placeholder="Contraseña"></ion-input>
-      </ion-item>
+    <h1 class="heading">Bienvenido</h1>
 
-      <ion-button expand="block" color="success" (click)="login()">Entrar</ion-button>
-      <ion-button fill="clear" expand="block" (click)="goToRegister()">Crear cuenta nueva</ion-button>
-    </ion-card-content>
-  </ion-card>
+    <div class="field">
+      <ion-input
+        type="email"
+        label="Correo Electrónico"
+        label-placement="floating"
+        fill="solid"
+        placeholder="Correo Electrónico"
+        [(ngModel)]="email">
+      </ion-input>
+    </div>
+
+    <div class="field">
+      <ion-input
+        type="password"
+        label="Contraseña"
+        label-placement="floating"
+        fill="solid"
+        placeholder="Contraseña"
+        [(ngModel)]="password">
+      </ion-input>
+    </div>
+
+    <div class="link-row">
+      <button class="link" (click)="forgotPassword()">Olvidaste tu contraseña?</button>
+    </div>
+
+    <ion-button expand="block" class="btn-primary" (click)="login()">
+      Iniciar Sesión
+    </ion-button>
+
+    <div class="bottom-link">
+      <span>¿No tienes una cuenta?</span>
+      <button class="link" (click)="goToRegister()">Registrarse</button>
+    </div>
+  </div>
 </ion-content>
